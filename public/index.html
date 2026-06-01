@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地批量生图工具</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>本地批量生图工具</h1>
+          <p>一张参考图，一段提示词，一次生成多张结果。</p>
+        </div>
+        <div class="status-pill" id="apiStatus">检查接口中</div>
+      </header>
+
+      <section class="workspace">
+        <form class="control-panel" id="generateForm">
+          <label class="upload-box" id="dropZone">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+            <span class="upload-title" id="uploadTitle">上传参考图</span>
+            <span class="upload-subtitle" id="uploadSubtitle">支持 1 到 5 张，PNG、JPG、WEBP，单张建议小于 10MB</span>
+            <div class="preview-list" id="previewList" hidden></div>
+          </label>
+          <button class="plain-button" id="clearImagesButton" type="button" disabled>清空参考图</button>
+
+          <label class="field">
+            <span>提示词</span>
+            <textarea id="promptInput" rows="8" placeholder="例如：保持主体一致，生成电商主图风格，干净背景，柔和自然光，高级产品摄影质感"></textarea>
+          </label>
+
+          <div class="field">
+            <span>生成数量</span>
+            <div class="count-row">
+              <button type="button" class="count-option active" data-count="1">1</button>
+              <button type="button" class="count-option" data-count="4">4</button>
+              <button type="button" class="count-option" data-count="10">10</button>
+              <input id="countInput" type="number" min="1" max="50" value="1" />
+            </div>
+            <small>最多 50 张。数量越多，等待时间和消耗越高。</small>
+          </div>
+
+          <label class="field">
+            <span>生成比例</span>
+            <select id="aspectRatioInput">
+              <option value="auto">自动，跟随参考图</option>
+              <option value="1:1">1:1，方图</option>
+              <option value="4:3">4:3，横版</option>
+              <option value="3:4">3:4，竖版</option>
+              <option value="3:2">3:2，横版照片</option>
+              <option value="2:3">2:3，竖版照片</option>
+              <option value="16:9">16:9，宽屏横版</option>
+              <option value="9:16">9:16，手机竖版</option>
+            </select>
+            <small>想让一批图比例统一，请不要选“自动”。</small>
+          </label>
+
+          <button class="primary-button" id="startButton" type="submit">开始生成</button>
+          <p class="message" id="message"></p>
+        </form>
+
+        <section class="results-panel">
+          <div class="results-head">
+            <div>
+              <h2>生成结果</h2>
+              <p id="summaryText">还没有生成任务。</p>
+            </div>
+            <button class="secondary-button" id="downloadAllButton" type="button" disabled>全部下载</button>
+          </div>
+
+          <div class="progress-wrap" hidden id="progressWrap">
+            <div class="progress-bar">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+
+          <div class="result-grid" id="resultGrid">
+            <div class="empty-state">
+              <strong>结果会显示在这里</strong>
+              <span>生成中可以离开输入区，页面会自动刷新任务状态。</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="imageDialog">
+      <button class="close-button" id="closeDialog" type="button">关闭</button>
+      <img id="dialogImage" alt="生成结果大图" />
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+outputs/
+.agents/
+node_modules/
+.env
+*.log

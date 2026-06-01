@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Replicator"
+  short_description: "Replicate and adapt reference images"
+  default_prompt: "Use $image-replicator to recreate this reference image with requested changes."

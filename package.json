@@ -1,0 +1,12 @@
+{
+  "name": "local-batch-image-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地批量参考图生图网页工具",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
